@@ -6,7 +6,7 @@ const canvia = (t) => t.replaceAll("www." + DOMINI, DOMINI).replaceAll(ORIGEN, D
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.hostname === "www." + DOMINI) {
+    if (url.hostname === "www." + DOMINI || (url.hostname === DOMINI && url.protocol === "http:")) {
       return Response.redirect("https://" + DOMINI + url.pathname + url.search, 301);
     }
     url.protocol = "https:";
